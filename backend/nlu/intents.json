@@ -1,0 +1,25 @@
+{
+  "intents": [
+    {
+      "tag": "greeting",
+      "patterns": ["Hi", "Hello", "Hey", "Good morning", "Good evening"],
+      "responses": ["Hello! How can I help you today?"]
+    },
+    {
+      "tag": "goodbye",
+      "patterns": ["Bye", "See you", "Goodbye"],
+      "responses": ["Goodbye! Have a great day!"]
+    },
+    {
+      "tag": "about",
+      "patterns": [
+        "What is this project?",
+        "Tell me about this chatbot",
+        "What does this system do?"
+      ],
+      "responses": [
+        "This is an LLM-Based NLU Chatbot built using FastAPI and React."
+      ]
+    }
+  ]
+}
