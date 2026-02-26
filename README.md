@@ -1,68 +1,98 @@
-# Bot Trainer 🤖
+# NLP Chatbot with Local LLM (Ollama) 🤖🧠
 
-Bot Trainer is a project that allows you to train and interact with AI-powered chatbots. It provides a simple interface to input, manage, and test conversational data, making it easier to develop intelligent bots for various applications.
+📌 **Project Overview**  
+This is a locally hosted NLP chatbot system that uses a **custom NLU model** for intent classification and a **local LLM via Ollama** for context-aware responses. The project has a **Python backend** for NLU/LLM processing and a **React frontend** for an interactive chat interface.
 
----
-
-## Features
-
-- Add and manage intents and responses for your bot
-- Train your bot with custom conversational data
-- Interact with the bot to test its responses
-- Easy-to-use and lightweight structure for fast development
+It runs completely offline—no external API keys are required.
 
 ---
 
-## Tech Stack
+## 🧩 Architecture
 
-- **Frontend:** HTML, CSS, JavaScript (React optional)
-- **Backend:** Node.js / Python (depending on your implementation)
-- **Database:** JSON / MongoDB / SQLite (based on your project)
-- **Version Control:** Git & GitHub
+```text
+User Input (Frontend)
+       ↓
+Intent Classifier (Python NLU)
+       ↓
+Intent-aware Prompt
+       ↓
+Ollama Local LLM
+       ↓
+Response Display (Frontend)
+🚀 Features
 
----
+Intent classification using labeled datasets
 
-## Installation
+Local LLM inference (offline, secure, no cloud API)
 
-1. **Clone the repository**
-```bash
-git clone https://github.com/Archana2523Git/bot-trainer.git
+Interactive React frontend for chatting with the bot
 
-Navigate into the project folder
+Modular design for adding new intents or LLM logic
 
-cd bot-trainer
+Easy evaluation of intent classification accuracy
 
-Install dependencies
+🛠️ Tech Stack
 
-For Node.js:
+Frontend: React, Vite, HTML, CSS, JavaScript
 
-npm install
+Backend: Python 3.10+, Streamlit (optional), Ollama, Scikit-learn
 
-For Python (if backend is Python):
+Database: JSON-based datasets (intents.json, eval_dataset.json)
 
+Version Control: Git & GitHub
+
+📂 Project Structure
+nlp-chatbot/
+│
+├── backend/
+│   ├── main.py              # Main backend entry
+│   ├── requirements.txt     # Python dependencies
+│   ├── nlu/                 # Custom NLU model logic
+│   ├── services/            # Additional backend services
+│   └── venv/                # Python virtual environment
+│
+├── frontend/
+│   ├── src/                 # React source code
+│   ├── public/              # Static files
+│   ├── index.html           # Main HTML
+│   ├── package.json         # Node dependencies
+│   ├── package-lock.json
+│   ├── vite.config.js
+│   └── README.md
+│
+└── README.md
+⚙️ Setup Instructions
+1️⃣ Backend Setup
+cd backend
+python -m venv venv          # Create virtual environment
+venv\Scripts\activate        # Activate (Windows)
+# or source venv/bin/activate  # macOS/Linux
 pip install -r requirements.txt
-Usage
 
-Start the backend server
+Start backend server (example):
 
-npm start
-# or
-python app.py
+python main.py
+2️⃣ Frontend Setup
+cd frontend
+npm install                  # Install Node dependencies
+npm run dev                  # Start React frontend
 
-Open the frontend in your browser (index.html or React app)
+Open your browser at http://localhost:5173 (default Vite port) to interact with the bot.
 
-Add intents and responses
+🧪 Evaluation
 
-Interact with your bot in real-time
+Evaluate NLU intent classification using your test dataset.
 
-Contributing
+Backend will provide predicted intents and LLM responses.
 
-Contributions are welcome! You can:
+Metrics include accuracy and optional confusion matrix (if implemented).
 
-Improve the chatbot’s response logic
+🔮 Future Improvements
 
-Add new features or integrations
+Multi-intent handling
 
-Report bugs or issues
+Conversation context memory across messages
 
-Please fork the repository and submit a pull request.
+Fine-tuning the LLM locally for domain-specific intents
+
+Docker-based deployment for easy sharing
